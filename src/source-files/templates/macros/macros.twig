@@ -1,19 +1,15 @@
 {# Macro to build an accessible icon with a title #}
-{% macro iconImg(icon, title, class) %}
-    {% apply spaceless %}
-        {% set class = (class ~ ' Icon')|trim %}
-        {% set id = 'iconTitle-' ~ random_string(6) %}
-        <svg class="{{ class }}" role="img" alt="{{ title }}" aria-labelledby="{{ id }}" focusable="false"><title id="{{ id }}">{{ title }}</title><use xlink:href="#icon-{{ icon }}" /></svg>
-    {% endapply %}
-{% endmacro %}
+{%- macro iconImg(icon, title, class) -%}
+    {% set class = (class ~ ' Icon')|trim %}
+    {% set id = 'iconTitle-' ~ random_string(6) %}
+    <svg class="{{ class }}" role="img" alt="{{ title }}" aria-labelledby="{{ id }}" focusable="false"><title id="{{ id }}">{{ title }}</title><use xlink:href="#icon-{{ icon }}" /></svg>
+{%- endmacro -%}
 
 {# Macro to build an icon that should be hidden from screen readers #}
-{% macro iconAriaHidden(icon, class) %}
-    {% apply spaceless %}
-        {% set class = (class ~ ' Icon')|trim %}
-        <svg class="{{ class }}" aria-hidden="true" focusable="false"><use xlink:href="#icon-{{ icon }}" /></svg>
-    {% endapply %}
-{% endmacro %}
+{%- macro iconAriaHidden(icon, class) -%}
+    {% set class = (class ~ ' Icon')|trim %}
+    <svg class="{{ class }}" aria-hidden="true" focusable="false"><use xlink:href="#icon-{{ icon }}" /></svg>
+{%- endmacro -%}
 
 {# Macro to load Splide #}
 {% macro loadSplide() %}
