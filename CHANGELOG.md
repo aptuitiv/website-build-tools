@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Unreleased
 
+- Removed `spaceless` from Twig templates as it's deprecated in some Twig versions. Used the tag whitepace modifiers instead.
+
 ## [1.40.0] - 2026-10-09
 
 ### Added
